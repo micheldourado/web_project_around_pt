@@ -1,6 +1,6 @@
-export default class FormValidator{
+export default class FormValidator {
 
-  constructor(config, formElement){
+  constructor(config, formElement) {
     this._inputElement = config.inputElement;
     this._errorClass = config.errorClass;
     this._errorActive = config.errorActive;
@@ -56,5 +56,4 @@ export default class FormValidator{
     });
   }
 
-  
 }

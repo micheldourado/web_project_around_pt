@@ -1,11 +1,10 @@
-import {openModal} from "./utils.js";
-
 export default class Card{
 
-    constructor(data, cardSelector){
-        this._cardSelector = cardSelector;
+    constructor(data, cardSelector, handleCardClick){
         this._imageTitle = data.name;
         this._imageLink = data.link;
+        this._cardSelector = cardSelector;
+        this._handleCardClick = handleCardClick;
     }
 
     _getTemplate() {
@@ -43,24 +42,13 @@ export default class Card{
         .querySelector(".card__delete-button")
         .addEventListener("click", () => this._cardElement.remove());
     
-        this._cardImage.addEventListener("click", () => this._handleCardImage());
+        this._cardImage.addEventListener("click", () => {
+            this._handleCardClick({name: this._imageTitle, link: this._imageLink })});
      
     } 
 
     _handleCardLike(evt) {
         evt.target.classList.toggle("card__like-button_is-active");
-    }
-
-    _handleCardImage() {
-
-        const imageModal = document.querySelector("#image-popup");
-        const imagePopup = imageModal.querySelector(".popup__image");
-        const imageCaption = imageModal.querySelector(".popup__caption");
-
-        imagePopup.src = this._imageLink;
-        imagePopup.alt = this._imageTitle;
-        imageCaption.textContent = this._imageTitle;
-        openModal(imageModal);
     }
 
 }
