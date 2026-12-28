@@ -111,6 +111,24 @@
   padding: 0;
 }
 
+.popup__content_type_confirm {
+  min-height: auto;
+  padding-bottom: 36px;
+}
+
+.popup__content_type_confirm .popup__form {
+  margin-top: 0;
+}
+
+.popup__content_type_confirm .popup__button {
+  margin-top: 38px;
+}
+
+.popup__content_type_avatar {
+  min-height: auto;
+  padding-bottom: 36px;
+}
+
 .popup__image {
   max-width: 100%;
   object-fit: cover;
@@ -184,4 +202,5 @@
     max-width: 75vw;
     padding: 0;
   }
+
 }

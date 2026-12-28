@@ -1,7 +1,8 @@
 export default class UserInfo {
-    constructor({ nameSelector, descriptionSelector }) {
+    constructor({ nameSelector, descriptionSelector, avatarSelector }) {
         this._profileName = document.querySelector(nameSelector);
         this._profileDescription = document.querySelector(descriptionSelector);
+        this._avatarElement= document.querySelector(avatarSelector);
     }
 
     getUserInfo() {
@@ -11,8 +12,16 @@ export default class UserInfo {
         }
     }
 
-    setUserInfo({ name, description }) {
-        this._profileName.textContent = name;
-        this._profileDescription.textContent = description;
+    setUserInfo({ name, description, avatar }) {
+        if (name){
+            this._profileName.textContent = name;
+        }
+        if (description){
+            this._profileDescription.textContent = description;
+        }
+        if (avatar){
+            this._avatarElement.src = avatar;
+        }
+        
     }
 }
