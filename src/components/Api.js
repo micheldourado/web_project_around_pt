@@ -4,123 +4,76 @@ export default class Api {
     this._headers = options.headers;
   }
 
+  _checkResponse(res) {
+    if (res.ok) {
+      return res.json();
+    }
+    return Promise.reject(`Error: ${res.status}`);
+  }
+
+  _request(endpoint, options = {}) {
+    return fetch(`${this._baseUrl}/${endpoint}`, {
+      headers: this._headers,
+      ...options, // Espalha method, body ou outros headers extras se existirem
+    }).then(this._checkResponse);
+  }
+
   getUserInfo() {
-  return fetch(`${this._baseUrl}/users/me`, {
-    headers: this._headers
-  })  
-    .then(res => {
-      if (res.ok) {
-        return res.json();
-      }
-      return Promise.reject(`Error: ${res.status}`);
+    return this._request("users/me");
+  }
+
+  editUserInfo({ name, about }) {
+    return this._request("users/me", {
+      method: "PATCH",
+      body: JSON.stringify({
+        name,
+        about,
+      }),
     });
-}
+  }
 
-  editUserInfo({name, about}){
-  return fetch(`${this._baseUrl}/users/me`, {
+  editAvatar({ avatar }) {
+    return this._request("users/me/avatar", {
       method: "PATCH",
-      headers: this._headers,
       body: JSON.stringify({
-      name,
-      about
-    })
-  })
-    .then(res => {
-        if (res.ok) {
-          return res.json();
-       }
-        return Promise.reject(`Error: ${res.status}`);
-      });
-    }
-
-  editAvatar({avatar}){
-  return fetch(`${this._baseUrl}/users/me/avatar`, {
-      method: "PATCH",
-      headers: this._headers,
-      body: JSON.stringify({
-      avatar
-    })
-  })
-    .then(res => {
-        if (res.ok) {
-          return res.json();
-       }
-        return Promise.reject(`Error: ${res.status}`);
-      });
-    }
-
+        avatar,
+      }),
+    });
+  }
 
   getInitialCards() {
-  return fetch(`${this._baseUrl}/cards`, {
-    headers: this._headers
-  })
-    .then(res => {
-      if (res.ok) {
-        return res.json();
-      }
-      return Promise.reject(`Error: ${res.status}`);
-    });
-}
+    return this._request("cards");
+  }
 
-  setNewCard({name, link}){
-    return fetch(`${this._baseUrl}/cards`, {
-    method: "POST",
-    headers: this._headers,
-    body: JSON.stringify({
-      name,
-      link
-    }) 
-  })
-    .then(res => {
-      if (res.ok) {
-        return res.json();
-      }
-      return Promise.reject(`Error: ${res.status}`);
+  setNewCard({ name, link }) {
+    return this._request("cards", {
+      method: "POST",
+      body: JSON.stringify({
+        name,
+        link,
+      }),
     });
   }
 
-  deleteCard(cardId){
-    return fetch(`${this._baseUrl}/cards/${cardId}`, {
-    method: "DELETE",
-    headers: this._headers
-    }) 
-    .then(res => {
-      if (res.ok) {
-        return res.json();
-      }
-      return Promise.reject(`Error: ${res.status}`);
+  deleteCard(cardId) {
+    return this._request(`cards/${cardId}`, {
+      method: "DELETE",
     });
   }
 
-  likeCard(cardId){
-    return fetch(`${this._baseUrl}/cards/${cardId}/likes`, {
-    method: "PUT",
-    headers: this._headers
-    }) 
-    .then(res => {
-      if (res.ok) {
-        return res.json();
-      }
-      return Promise.reject(`Error: ${res.status}`);
+  likeCard(cardId) {
+    return this._request(`cards/${cardId}/likes`, {
+      method: "PUT",
     });
   }
 
-  disLikeCard(cardId){
-    return fetch(`${this._baseUrl}/cards/${cardId}/likes`, {
-    method: "DELETE",
-    headers: this._headers
-    }) 
-    .then(res => {
-      if (res.ok) {
-        return res.json();
-      }
-      return Promise.reject(`Error: ${res.status}`);
+  dislikeCard(cardId) {
+    return this._request(`cards/${cardId}/likes`, {
+      method: "DELETE",
     });
   }
 
   getAppInfo() {
-  return Promise.all([this.getUserInfo(), this.getInitialCards()]);
+    return Promise.all([this.getUserInfo(), this.getInitialCards()]);
+  }
 }
-
-}
-
